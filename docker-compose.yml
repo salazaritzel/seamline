@@ -4,7 +4,8 @@ services:
     env_file: .env
     ports:
       # Host port is configurable in case another Postgres already uses 5432.
-      - "${DB_PORT:-5432}:5432"
+      # Bound to 127.0.0.1 so only this machine can reach the database, not the local network.
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
     volumes:
       # Postgres 18+ keeps data in /var/lib/postgresql/18/docker, so mount the
       # parent directory. Mounting /var/lib/postgresql/data (the pre-18 path) breaks.
@@ -23,7 +24,8 @@ services:
       DB_HOST: db
       DB_PORT: "5432"
     ports:
-      - "8080:8080"
+      # Localhost only: the API has no authentication until Phase 2.
+      - "127.0.0.1:8080:8080"
     depends_on:
       db:
         condition: service_healthy
