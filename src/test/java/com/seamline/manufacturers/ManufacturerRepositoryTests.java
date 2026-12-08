@@ -53,6 +53,18 @@ class ManufacturerRepositoryTests {
     }
 
     @Test
+    void storesInjectionStyleTextAsPlainData() {
+        // Bound parameters send values separately from the SQL, so this is stored as text, never run.
+        String name = "Robert'); DROP TABLE manufacturers; --";
+        Manufacturer workshop = new Manufacturer(name, null, null, "PT", "Guimarães", null, null);
+
+        Manufacturer reloaded = reloadById(manufacturers.save(workshop).getId());
+
+        assertThat(reloaded.getName()).isEqualTo(name);
+        assertThat(manufacturers.count()).isEqualTo(1);
+    }
+
+    @Test
     void leavesLaterPhaseColumnsEmpty() {
         Manufacturer reloaded = reloadById(manufacturers.save(linenWorkshop()).getId());
 
