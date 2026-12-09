@@ -109,7 +109,7 @@ class Manufacturer {
 
     /** Creates a certification that belongs to this manufacturer, adds it to the list, and returns it. */
     Certification addCertification(CertificationType type, String issuingBody, String certificateNumber, LocalDate issuedOn, LocalDate expiresOn, boolean verified) {
-        
+
         Certification certification = new Certification(this, type, issuingBody, certificateNumber, issuedOn, expiresOn, verified);         
         this.certifications.add(certification);
         return certification;
